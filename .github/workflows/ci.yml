@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: worker, gate, recall, SDK and site
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build (site, MCP package, SDK, pinned embedding model)
+        run: node build.mjs
+
+      - name: Local worker against the mock Robinhood Chain
+        run: |
+          printf 'RPC_URL=http://127.0.0.1:8899\nSEAL_SEED=%s\n' "$(openssl rand -hex 32)" > .dev.vars
+          nohup npx wrangler dev -c wrangler.test.toml --port 8787 --ip 127.0.0.1 > wrangler-dev.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:8787/api/status > /dev/null && break; sleep 2; done
+          curl -sf http://127.0.0.1:8787/api/status
+
+      - name: Vault, agents over MCP, rotation, packs over x402
+        run: node test/e2e.mjs
+
+      - name: The gate, approvals, rollback, ask-only packs
+        run: node test/guard.mjs
+
+      - name: Semantic recall, pins, lifetimes, restore
+        run: node test/recall.mjs
+
+      - name: SDK
+        run: node test/sdk.mjs
+
+      - name: Whole site in Chrome with test wallets
+        run: |
+          npm i --no-save --no-audit --no-fund playwright-core@1
+          PW=playwright-core node test/ui.mjs
+
+      - name: Worker log
+        if: failure()
+        run: tail -n 200 wrangler-dev.log
