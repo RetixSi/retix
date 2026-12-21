@@ -1,0 +1,36 @@
+name = "retix"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "DB"
+id = "REPLACE_KV_ID"
+
+# ask-only packs: answers written by a small model on Workers AI (falls back to short excerpts without it)
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "VAULT"
+class_name = "Vault"
+
+[[durable_objects.bindings]]
+name = "MARKET"
+class_name = "Market"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Vault", "Market"]
+
+[observability]
+enabled = true
+
+[vars]
+BRAND = "RETIX"
+STATS_EPOCH = "2"
