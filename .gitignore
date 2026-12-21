@@ -1,0 +1,16 @@
+node_modules/
+build/
+.wrangler/
+.dev.vars
+.secrets/
+.deploy.log
+.site-url
+deploy-output.txt
+*.log
+.DS_Store
+# build outputs (node build.mjs)
+public/index.html
+public/js/
+public/mcp/
+public/sdk/
+public/models/
