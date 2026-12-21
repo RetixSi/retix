@@ -351,10 +351,18 @@ function ask(title, text, ok = "Confirm", danger = false) {
 }
 
 // ---------- wallet: only on click ----------
+// wallet icon from EIP-6963 (data: or https:), else a letter tile; a broken image falls back to the tile too
+const wTile = (n) => `<span class="wl-dot">${esc((n || "?").trim().charAt(0).toUpperCase())}</span>`;
+function wIcon(w) {
+  const ic = String(w.icon || "").trim();
+  if (!/^(data:image\/|https:\/\/)/i.test(ic)) return wTile(w.name);
+  return `<img src="${esc(ic)}" alt="" width="28" height="28" referrerpolicy="no-referrer" data-n="${esc(w.name || "")}">`;
+}
+addEventListener("error", (e) => { const t = e.target; if (t?.tagName === "IMG" && t.closest?.(".wl-item")) t.outerHTML = wTile(t.dataset.n); }, true);
 function pickWallet(ws) {
   return new Promise((res, rej) => {
     let done = false;
-    openDlg("Choose a wallet", `<div class="wl-list">${ws.map((w) => `<button class="wl-item" data-wid="${esc(w.id)}">${w.icon && /^data:image\//.test(w.icon) ? `<img src="${esc(w.icon)}" alt="" width="28" height="28">` : `<span class="wl-dot"></span>`}<span>${esc(w.name)}</span><span class="arr">→</span></button>`).join("")}</div><p class="dlg-note">Robinhood Chain is added to your wallet if it is missing.</p>`,
+    openDlg("Choose a wallet", `<div class="wl-list">${ws.map((w) => `<button class="wl-item" data-wid="${esc(w.id)}">${wIcon(w)}<span>${esc(w.name)}</span><span class="arr">→</span></button>`).join("")}</div><p class="dlg-note">Robinhood Chain is added to your wallet if it is missing.</p>`,
       { onClose: () => { if (!done) rej(Object.assign(new Error("Cancelled in wallet."), { code: 4001 })); } });
     Dg.el.querySelectorAll("[data-wid]").forEach((b) => b.addEventListener("click", () => { done = true; closeDlg(); res(b.dataset.wid); }));
   });

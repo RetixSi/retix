@@ -453,7 +453,7 @@ input[type=checkbox]:disabled{opacity:.3;cursor:default}
 .wl-item:hover{background:var(--bone);color:var(--ink)}
 .wl-item img{width:28px;height:28px}
 .wl-item .arr{margin-left:auto}
-.wl-dot{width:28px;height:28px;background:var(--iron)}
+.wl-dot{width:28px;height:28px;background:var(--iron);display:grid;place-items:center;font:600 13px/1 var(--mono);color:var(--bone)}
 .drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:30px;border:1px dashed var(--line2);cursor:pointer;margin-bottom:12px;text-align:center}
 .drop.on{border-color:var(--bone);background:var(--ash)}
 .drop span{font-size:13px;color:var(--fog)}
