@@ -1,5 +1,16 @@
 {
  "name": "retix-sealed-memory",
+ "version": "1.0.0",
+ "description": "Sealed, poison-proof memory for AI agents: post-quantum vault, a gate for outside data, MCP server, x402 memory packs on Robinhood Chain.",
+ "homepage": "https://retix.si",
+ "repository": {
+  "type": "git",
+  "url": "https://github.com/RetixSi/retix.git"
+ },
+ "bugs": {
+  "url": "https://github.com/RetixSi/retix/issues"
+ },
+ "license": "MIT",
  "private": true,
  "type": "module",
  "scripts": {

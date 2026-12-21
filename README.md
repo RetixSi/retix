@@ -187,6 +187,14 @@ Changes are listed in [CHANGELOG.md](CHANGELOG.md). Contributions: [CONTRIBUTING
 
 Found an issue? See [SECURITY.md](SECURITY.md).
 
+## Token
+
+$RETIX on Robinhood Chain (chain id 4663)
+
+`0xd6ea8db7a0404536668bcf20df38215f51abc1df`
+
+[View on Blockscout](https://robinhoodchain.blockscout.com/token/0xd6ea8db7a0404536668bcf20df38215f51abc1df). The same address is shown on [retix.si](https://retix.si).
+
 ## License
 
 [MIT](LICENSE)
